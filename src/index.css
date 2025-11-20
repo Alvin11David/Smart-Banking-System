@@ -1,0 +1,180 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Backgrounds */
+    --background: 210 30% 98%;
+    --foreground: 210 100% 12%;
+
+    /* Glass Cards */
+    --card: 0 0% 100%;
+    --card-foreground: 210 100% 12%;
+
+    /* Popovers */
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 100% 12%;
+
+    /* Primary - Deep Navy Blue */
+    --primary: 210 100% 12%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 210 100% 25%;
+
+    /* Secondary - Lighter Navy */
+    --secondary: 210 50% 90%;
+    --secondary-foreground: 210 100% 12%;
+
+    /* Muted */
+    --muted: 210 30% 95%;
+    --muted-foreground: 210 20% 40%;
+
+    /* Accent - Royal Gold */
+    --accent: 51 100% 50%;
+    --accent-foreground: 210 100% 12%;
+    --accent-glow: 51 100% 65%;
+
+    /* Destructive */
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders & Inputs */
+    --border: 210 30% 85%;
+    --input: 210 30% 85%;
+    --ring: 51 100% 50%;
+
+    --radius: 1rem;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(210 100% 12%), hsl(210 100% 25%));
+    --gradient-gold: linear-gradient(135deg, hsl(51 100% 50%), hsl(51 100% 65%));
+    --gradient-subtle: linear-gradient(180deg, hsl(210 30% 98%), hsl(210 30% 95%));
+
+    /* Glass Effects */
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.3);
+
+    /* Shadows */
+    --shadow-glass: 0 8px 32px 0 rgba(0, 31, 63, 0.1);
+    --shadow-elegant: 0 10px 30px -10px rgba(0, 31, 63, 0.3);
+    --shadow-gold: 0 0 40px rgba(255, 215, 0, 0.3);
+    --shadow-neumorphic: 8px 8px 16px rgba(0, 31, 63, 0.1), -8px -8px 16px rgba(255, 255, 255, 0.9);
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-spring: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+
+  .dark {
+    /* Backgrounds */
+    --background: 210 100% 8%;
+    --foreground: 0 0% 100%;
+
+    /* Glass Cards */
+    --card: 210 100% 12%;
+    --card-foreground: 0 0% 100%;
+
+    /* Popovers */
+    --popover: 210 100% 12%;
+    --popover-foreground: 0 0% 100%;
+
+    /* Primary - Lighter for dark mode */
+    --primary: 210 100% 75%;
+    --primary-foreground: 210 100% 12%;
+    --primary-glow: 210 100% 60%;
+
+    /* Secondary */
+    --secondary: 210 50% 18%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* Muted */
+    --muted: 210 50% 15%;
+    --muted-foreground: 210 20% 70%;
+
+    /* Accent - Royal Gold */
+    --accent: 51 100% 50%;
+    --accent-foreground: 210 100% 12%;
+    --accent-glow: 51 100% 65%;
+
+    /* Destructive */
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders & Inputs */
+    --border: 210 50% 20%;
+    --input: 210 50% 20%;
+    --ring: 51 100% 50%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(210 100% 12%), hsl(210 100% 20%));
+    --gradient-gold: linear-gradient(135deg, hsl(51 100% 50%), hsl(51 100% 65%));
+    --gradient-subtle: linear-gradient(180deg, hsl(210 100% 8%), hsl(210 100% 12%));
+
+    /* Glass Effects */
+    --glass-bg: rgba(0, 31, 63, 0.4);
+    --glass-border: rgba(255, 255, 255, 0.1);
+
+    /* Shadows */
+    --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+    --shadow-elegant: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    --shadow-gold: 0 0 40px rgba(255, 215, 0, 0.2);
+    --shadow-neumorphic: 8px 8px 16px rgba(0, 0, 0, 0.3), -8px -8px 16px rgba(255, 255, 255, 0.05);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  /* Glass morphism utility */
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-glass);
+  }
+
+  /* Neumorphic utility */
+  .neumorphic {
+    box-shadow: var(--shadow-neumorphic);
+  }
+}
+
+@layer utilities {
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes glow {
+    0%, 100% {
+      filter: drop-shadow(0 0 5px hsl(var(--accent)));
+    }
+    50% {
+      filter: drop-shadow(0 0 20px hsl(var(--accent)));
+    }
+  }
+}
